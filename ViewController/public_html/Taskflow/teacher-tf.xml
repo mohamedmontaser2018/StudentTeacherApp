@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="windows-1252" ?>
+<adfc-config xmlns="http://xmlns.oracle.com/adf/controller" version="1.2">
+  <task-flow-definition id="teacher-tf">
+    <default-activity>teacherForm</default-activity>
+    <data-control-scope>
+      <shared/>
+    </data-control-scope>
+    <managed-bean id="__3">
+      <managed-bean-name>managedBean</managed-bean-name>
+      <managed-bean-class>view.ManagedBean</managed-bean-class>
+      <managed-bean-scope>pageFlow</managed-bean-scope>
+    </managed-bean>
+    <managed-bean id="__6">
+      <managed-bean-name>requestBean</managed-bean-name>
+      <managed-bean-class>view.BackingBean</managed-bean-class>
+      <managed-bean-scope>request</managed-bean-scope>
+      <managed-property id="__7">
+        <property-name>managedProperty1</property-name>
+        <property-class>view.ManagedBean</property-class>
+        <value>#{pageFlowScope.managedBean}</value>
+      </managed-property>
+    </managed-bean>
+    <view id="teacherForm">
+      <page>/fragment/teacherForm.jsff</page>
+    </view>
+    <view id="dispTeacher">
+      <page>/fragment/dispTeacher.jsff</page>
+    </view>
+    <task-flow-return id="taskFlowReturn1">
+      <outcome>
+        <name>return</name>
+      </outcome>
+    </task-flow-return>
+    <control-flow-rule id="__1">
+      <from-activity-id>teacherForm</from-activity-id>
+      <control-flow-case id="__2">
+        <from-outcome>next</from-outcome>
+        <to-activity-id>dispTeacher</to-activity-id>
+      </control-flow-case>
+    </control-flow-rule>
+    <control-flow-rule id="__4">
+      <from-activity-id>dispTeacher</from-activity-id>
+      <control-flow-case id="__5">
+        <from-outcome>next</from-outcome>
+        <to-activity-id>taskFlowReturn1</to-activity-id>
+      </control-flow-case>
+    </control-flow-rule>
+    <use-page-fragments/>
+  </task-flow-definition>
+</adfc-config>

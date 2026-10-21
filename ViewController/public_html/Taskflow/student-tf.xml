@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="windows-1252" ?>
+<adfc-config xmlns="http://xmlns.oracle.com/adf/controller" version="1.2">
+  <task-flow-definition id="student-tf">
+    <default-activity>studentForm</default-activity>
+    <data-control-scope>
+      <shared/>
+    </data-control-scope>
+    <managed-bean id="__4">
+      <managed-bean-name>managed</managed-bean-name>
+      <managed-bean-class>view.ManagedBean</managed-bean-class>
+      <managed-bean-scope>pageFlow</managed-bean-scope>
+    </managed-bean>
+    <view id="studentForm">
+      <page>/fragment/studentForm.jsff</page>
+    </view>
+    <view id="dispStudent">
+      <page>/fragment/dispStudent.jsff</page>
+    </view>
+    <task-flow-return id="taskFlowReturn1">
+      <outcome>
+        <name>return</name>
+      </outcome>
+    </task-flow-return>
+    <control-flow-rule id="__1">
+      <from-activity-id>studentForm</from-activity-id>
+      <control-flow-case id="__2">
+        <from-outcome>next</from-outcome>
+        <to-activity-id>dispStudent</to-activity-id>
+      </control-flow-case>
+    </control-flow-rule>
+    <control-flow-rule id="__5">
+      <from-activity-id>dispStudent</from-activity-id>
+      <control-flow-case id="__6">
+        <from-outcome>next</from-outcome>
+        <to-activity-id>taskFlowReturn1</to-activity-id>
+      </control-flow-case>
+    </control-flow-rule>
+    <use-page-fragments/>
+  </task-flow-definition>
+</adfc-config>

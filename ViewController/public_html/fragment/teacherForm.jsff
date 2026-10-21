@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  <af:panelGroupLayout  id="pgl2" binding="#{requestBean.rootPanelBind}">
+    <af:button text="#{pageFlowScope.managedBean.dispForm ? 'Hide Form' : 'Show Form'}" id="b2"
+               actionListener="#{requestBean.showHideForm}"/>
+    <af:panelGroupLayout layout="vertical" id="pgl1" rendered="#{pageFlowScope.managedBean.dispForm}">
+      <af:inputText label="First Name" value="#{pageFlowScope.managedBean.firstName}" id="it1"/>
+      <af:inputText label="Last Name" value="#{pageFlowScope.managedBean.lastName}" id="it2"/>
+      <af:inputText label="Subject" value="#{pageFlowScope.managedBean.subject}" id="it3"/>
+      <af:inputText label="Email" value="#{pageFlowScope.managedBean.email}" id="it4"/>
+      <!--<af:selectOneChoice value="#{pageFlowScope.managedBean.gender}" label="Gender" requiredMessageDetail="Please select gender" id="soc1">
+      <af:selectItem label="Male" value="male" id="si1"/>
+      <af:selectItem label="Female" value="female" id="si2"/>
+      <af:selectItem label="Other" value="Other" id="si3"/>
+    </af:selectOneChoice>-->
+      <af:selectOneRadio label="Gender" value="#{pageFlowScope.managedBean.gender}" id="sor1">
+        <af:selectItem label="Male" value="male" id="si4"/>
+        <af:selectItem label="Female" value="female" id="si5"/>
+        <af:selectItem label="Other" value="other" id="si6"/>
+      </af:selectOneRadio>
+      <af:button text="Next" id="b1" action="next"/>
+    </af:panelGroupLayout>
+  </af:panelGroupLayout>
+</jsp:root>

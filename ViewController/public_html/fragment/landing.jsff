@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  <af:panelGroupLayout layout="horizontal" id="pgl1">
+    <af:selectOneChoice value="#{pageFlowScope.selectedType}" label="Who are you" id="soc1">
+      <af:selectItem label="Student" value="student" id="si1"/>
+      <af:selectItem label="Teacher" value="teacher" id="si2"/>
+    </af:selectOneChoice>
+    <!--<af:button text="Student" id="b1" action="studentFlow"/>-->
+    <!--<af:button inlineStyle="margin-left: 20px;" text="Teacher" id="b2" action="teacherFlow"/>-->
+    <af:button text="Next" action="next" id="b1"/>
+  </af:panelGroupLayout>
+</jsp:root>

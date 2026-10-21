@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jsp:root xmlns:jsp="http://java.sun.com/JSP/Page" version="2.1" xmlns:af="http://xmlns.oracle.com/adf/faces/rich">
+  <af:panelGroupLayout layout="vertical" id="pgl1">
+    <af:outputText  value="Student Info:" id="ot4"/>
+    <af:outputText rendered="#{not empty pageFlowScope.managed.firstName or not empty pageFlowScope.managed.lastName}" value="Student Name: #{pageFlowScope.managed.firstName} #{pageFlowScope.managed.lastName}" id="ot1"/>
+    <af:outputText rendered="#{not empty pageFlowScope.managed.rollNo}" value="Roll No: #{pageFlowScope.managed.rollNo}" id="ot2"/>
+    <af:outputText rendered="#{not empty pageFlowScope.managed.email}" value="Email: #{pageFlowScope.managed.email}" id="ot3"/>
+      <af:outputText rendered="#{not empty pageFlowScope.managed.gender}" value="Gender: #{pageFlowScope.managed.gender}" id="ot5"/>
+    <af:button text="Return to Home" id="b1" action="next"/>
+  </af:panelGroupLayout>
+</jsp:root>
